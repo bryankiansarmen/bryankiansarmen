@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 .env
+.astro/
+playwright-report/
+test-results/

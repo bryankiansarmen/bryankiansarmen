@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import { styled } from "styled-components";
 import { motion } from "framer-motion";
 
 export const CardContainer = styled(motion.article)`
@@ -54,6 +54,8 @@ export const CardTitle = styled.h3`
 
 export const CardLinks = styled.div`
   display: flex;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
   gap: 0.5rem;
 
   a {
@@ -64,6 +66,7 @@ export const CardLinks = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
+    text-decoration: underline;
 
     &:hover,
     &:focus-visible {

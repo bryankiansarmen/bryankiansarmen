@@ -1,0 +1,525 @@
+{
+  "profile": {
+    "name": "Bryan Kian Sarmen",
+    "headline": "Software Engineer · Java & Spring Boot",
+    "intro": "I build Java and Spring Boot microservices for an academic publishing platform and full-stack projects in TypeScript and Python.",
+    "summary": "I’m a software engineer with 3+ years of experience. My work on Cambridge Core spans REST APIs, Apache Camel integrations, custom Keycloak identity flows, and AWS EKS migrations with Helm and GitLab CI/CD.",
+    "experience": "3+ years",
+    "highlights": [
+      "Migrated 10 services to Amazon EKS with Helm and GitLab CI/CD.",
+      "Upgraded MySQL JDBC across 12 services and utilities."
+    ],
+    "location": "Angat, Bulacan, Philippines",
+    "email": "sarmenbryankian@gmail.com",
+    "phone": "+63 994 024 9061",
+    "github": "https://github.com/bryankiansarmen",
+    "linkedin": "https://www.linkedin.com/in/bryankiansarmen",
+    "seoTitle": "Bryan Kian Sarmen | Java & Spring Boot Software Engineer",
+    "seoDescription": "Software engineer focused on Java, Spring Boot, REST APIs, and AWS EKS, with full-stack TypeScript and Python projects."
+  },
+  "experiences": [
+    {
+      "role": "Software Engineer",
+      "company": "Digital Services Cambridge Limited (ROHQ)",
+      "location": "Makati, Metro Manila",
+      "date": "Jan 2025 – Present",
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "Apache Camel",
+        "Maven",
+        "Node.js",
+        "Python",
+        "MySQL",
+        "MongoDB",
+        "Elasticsearch",
+        "Redis",
+        "Valkey",
+        "Keycloak",
+        "AWS",
+        "Kubernetes",
+        "Helm",
+        "Docker",
+        "CloudFormation",
+        "GitLab CI/CD"
+      ],
+      "achievements": [
+        "Design and maintain REST APIs and Apache Camel integration routes across Java and Spring Boot microservices.",
+        "Migrated 10 services to Amazon EKS with Helm and GitLab CI/CD. Upgraded the AWS SDK for Java across 8 services to support IAM Roles for Service Accounts.",
+        "Extended a Keycloak SPI to validate credentials and resolve a user’s institution by IP in one API call. Unified access-token claims for Cambridge Core and society logins.",
+        "Supported the Cambridge Core rebuild by extending the product schema, fixing ingestion into MongoDB, and backfilling and reindexing book metadata on chapter records.",
+        "Resolved checkout, shipping, and search incidents, including an Elasticsearch index at its 15,000-field limit. Built a scheduled S3 export that let Cloudflare rate-limit bot traffic while preserving access for authorized institutions.",
+        "Migrated 7 services from Redis to AWS Valkey, upgraded MySQL JDBC across 12 services and utilities, and resolved Dependabot alerts in 6 repositories with regression testing.",
+        "Worked with SRE to provision AWS infrastructure with CloudFormation, including S3, SQS, SNS, IAM, and Transfer Family."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Marlow Navigation Philippines Inc.",
+      "location": "Malate, Metro Manila",
+      "date": "Apr 2023 – Jan 2025",
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "Kotlin",
+        "Ktor",
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "WinForms",
+        "HikariCP",
+        "PostgreSQL",
+        "MySQL",
+        "Microsoft SQL Server",
+        "Git",
+        "Gradle"
+      ],
+      "achievements": [
+        "Built Java, Kotlin, and C# REST APIs for personnel records, meal bookings and entitlements, and dormitory management.",
+        "Extended a Windows Forms kiosk used by thousands of people with multi-floor support and faster RFID reads. Automated meal entitlement assignments through a scheduled, rules-based C# job.",
+        "Stopped recurring production crashes under load by refactoring object references so the garbage collector could reclaim memory.",
+        "Addressed database delays of 3–5 seconds or more with HikariCP connection pooling and PostgreSQL indexes, then extended pooling to other databases.",
+        "Led live walkthroughs of the fixes for a team of 10 and helped onboard a new teammate."
+      ]
+    },
+    {
+      "role": "Data Analyst",
+      "company": "M Technologies Network and Data Solution",
+      "location": "Sta. Maria, Bulacan",
+      "date": "Aug 2022 – Jan 2023",
+      "technologies": [
+        "Microsoft SQL Server",
+        "SQL Server Integration Services",
+        "ETL Pipelines"
+      ],
+      "achievements": [
+        "Optimized SQL Server stored procedures, improving data processing efficiency and reducing system load.",
+        "Designed ETL pipelines using SSIS for consistent and reliable data integration.",
+        "Analyzed large datasets to generate actionable insights for business decisions.",
+        "Implemented data validation rules to ensure integrity across data pipelines."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "CashCast",
+      "description": "A browser-based tool that turns accounts receivable aging CSVs into 13-week cash forecasts and compares monthly spending against budget.",
+      "implementation": "A deterministic TypeScript engine models three collection scenarios with editable assumptions. Five reconciliation checks gate forecast display, and imported records stay in browser memory.",
+      "techStack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Recharts",
+        "PapaParse",
+        "Vitest",
+        "Playwright",
+        "fast-check",
+        "GitHub Actions"
+      ],
+      "repositories": [
+        {
+          "label": "source code",
+          "href": "https://github.com/bryankiansarmen/cashcast"
+        }
+      ],
+      "demoLink": "https://bryankiansarmen.github.io/cashcast/",
+      "slug": "cashcast"
+    },
+    {
+      "title": "MiniBoard",
+      "description": "A real-time Kanban app with shared workspaces, expiring invites, live presence, and card-level collaboration.",
+      "implementation": "Fractional ordering and optimistic updates keep drag-and-drop responsive. Supabase streams board changes, and PostgreSQL row-level security scopes access by workspace membership.",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Zustand",
+        "dnd-kit",
+        "Vitest",
+        "Playwright"
+      ],
+      "repositories": [
+        {
+          "label": "source code",
+          "href": "https://github.com/bryankiansarmen/mini-board"
+        }
+      ],
+      "demoLink": "https://mini-board.vercel.app",
+      "slug": "miniboard"
+    },
+    {
+      "title": "Quick Reserve",
+      "description": "An hourly venue marketplace with server-rendered search, Stripe checkout, and seller dashboards.",
+      "implementation": "A PostgreSQL partial unique index enforces one active booking per slot. A cancellation transaction releases the slot, and a standalone Express service verifies Stripe signatures and repairs slot state on webhook replay.",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Zod",
+        "Stripe",
+        "Express",
+        "Resend",
+        "Docker",
+        "Vitest"
+      ],
+      "repositories": [
+        {
+          "label": "web app repository",
+          "href": "https://github.com/bryankiansarmen/quick-reserve-web"
+        },
+        {
+          "label": "webhook service repository",
+          "href": "https://github.com/bryankiansarmen/quick-reserve-webhook-service"
+        }
+      ],
+      "demoLink": "https://quick-reserve-psi.vercel.app",
+      "slug": "quick-reserve",
+      "caseStudy": [
+        {
+          "heading": "Preventing conflicting reservations",
+          "text": "A PostgreSQL GiST exclusion constraint rejects overlapping availability slots. A partial unique index permits one non-cancelled booking per slot. Concurrent booking conflicts return HTTP 409."
+        },
+        {
+          "heading": "Recovering from partial payment processing",
+          "text": "The Express service verifies Stripe signatures and looks up bookings by stored PaymentIntent ID. A replay can repair the slot after a partial write. Resend uses per-recipient idempotency keys."
+        },
+        {
+          "heading": "Verifying behavior",
+          "text": "Vitest and Supabase integration tests cover concurrent booking inserts, cancellation transitions, access restrictions, and webhook replay."
+        }
+      ]
+    },
+    {
+      "title": "DocuQuery",
+      "description": "A document-grounded question-answering app with asynchronous PDF indexing and persistent chat history.",
+      "implementation": "A Redis Streams worker extracts and indexes PDF text. Chroma Cloud fuses dense and sparse retrieval results, while exact and semantic caches support answer reuse before calling OpenRouter.",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "React Router",
+        "TypeScript",
+        "PyMuPDF",
+        "Redis Streams",
+        "Chroma Cloud",
+        "MongoDB",
+        "OpenRouter",
+        "Docker",
+        "pytest"
+      ],
+      "repositories": [
+        {
+          "label": "API repository",
+          "href": "https://github.com/bryankiansarmen/docuquery-api"
+        },
+        {
+          "label": "web app repository",
+          "href": "https://github.com/bryankiansarmen/docuquery-web"
+        }
+      ],
+      "demoLink": "https://docuquery-web.vercel.app",
+      "slug": "docuquery",
+      "caseStudy": [
+        {
+          "heading": "Processing PDFs outside the request",
+          "text": "FastAPI queues a PDF in Redis Streams and returns HTTP 202. A worker uses consumer groups, pending-job reclamation, and backoff while extracting and chunking text with PyMuPDF."
+        },
+        {
+          "heading": "Retrieving and reusing answers",
+          "text": "Chroma Cloud combines BGE-M3 dense retrieval and SPLADE sparse retrieval using weighted Reciprocal Rank Fusion. Redis exact and Chroma semantic lookups precede calls to OpenRouter."
+        },
+        {
+          "heading": "Verifying behavior",
+          "text": "pytest covers API routes and worker flows, with an 80% coverage threshold configured."
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "skills": [
+        {
+          "name": "Java"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Kotlin"
+        },
+        {
+          "name": "C#"
+        },
+        {
+          "name": "SQL"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "skills": [
+        {
+          "name": "Spring Boot"
+        },
+        {
+          "name": "Apache Camel"
+        },
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "Express"
+        },
+        {
+          "name": "FastAPI"
+        },
+        {
+          "name": "Ktor"
+        },
+        {
+          "name": ".NET"
+        },
+        {
+          "name": "ASP.NET Core"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "skills": [
+        {
+          "name": "React"
+        },
+        {
+          "name": "Next.js App Router"
+        },
+        {
+          "name": "React Router"
+        },
+        {
+          "name": "Vite"
+        },
+        {
+          "name": "Tailwind CSS"
+        },
+        {
+          "name": "Recharts"
+        }
+      ]
+    },
+    {
+      "name": "Data & Cloud",
+      "skills": [
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "MySQL"
+        },
+        {
+          "name": "MongoDB"
+        },
+        {
+          "name": "Redis"
+        },
+        {
+          "name": "Valkey"
+        },
+        {
+          "name": "Microsoft SQL Server"
+        },
+        {
+          "name": "Elasticsearch"
+        },
+        {
+          "name": "Supabase"
+        },
+        {
+          "name": "JDBC"
+        },
+        {
+          "name": "HikariCP"
+        },
+        {
+          "name": "AWS (EKS)"
+        },
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "Helm"
+        },
+        {
+          "name": "AWS CloudFormation"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Vercel"
+        },
+        {
+          "name": "Render"
+        }
+      ]
+    },
+    {
+      "name": "Data Engineering",
+      "skills": [
+        {
+          "name": "ETL pipelines"
+        },
+        {
+          "name": "Data modeling"
+        },
+        {
+          "name": "Data standardization"
+        },
+        {
+          "name": "Data validation"
+        },
+        {
+          "name": "Data quality"
+        }
+      ]
+    },
+    {
+      "name": "Security & DevOps",
+      "skills": [
+        {
+          "name": "Keycloak SPIs"
+        },
+        {
+          "name": "OAuth / OIDC"
+        },
+        {
+          "name": "Dependabot"
+        },
+        {
+          "name": "GitLab CI/CD"
+        },
+        {
+          "name": "GitHub Actions"
+        },
+        {
+          "name": "GitHub Pages"
+        },
+        {
+          "name": "Jenkins"
+        },
+        {
+          "name": "Maven"
+        },
+        {
+          "name": "Gradle"
+        }
+      ]
+    },
+    {
+      "name": "Testing & Observability",
+      "skills": [
+        {
+          "name": "JUnit"
+        },
+        {
+          "name": "Mockito"
+        },
+        {
+          "name": "Vitest"
+        },
+        {
+          "name": "pytest"
+        },
+        {
+          "name": "Playwright"
+        },
+        {
+          "name": "Postman"
+        },
+        {
+          "name": "fast-check"
+        },
+        {
+          "name": "axe-core"
+        },
+        {
+          "name": "Grafana"
+        },
+        {
+          "name": "Prometheus"
+        },
+        {
+          "name": "Sentry"
+        }
+      ]
+    },
+    {
+      "name": "AI, Tools & Methods",
+      "skills": [
+        {
+          "name": "RAG"
+        },
+        {
+          "name": "Hybrid search"
+        },
+        {
+          "name": "Reciprocal Rank Fusion"
+        },
+        {
+          "name": "Chroma Cloud"
+        },
+        {
+          "name": "OpenRouter"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "Jira"
+        },
+        {
+          "name": "Confluence"
+        },
+        {
+          "name": "Claude Code"
+        },
+        {
+          "name": "Codex"
+        },
+        {
+          "name": "GitHub Copilot"
+        },
+        {
+          "name": "Agile"
+        },
+        {
+          "name": "Scrum"
+        },
+        {
+          "name": "Kanban"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Science in Information Systems",
+      "institution": "Immaculate Conception I-College of Arts and Technology",
+      "location": "Sta. Maria, Bulacan",
+      "date": "June 2022",
+      "honors": [
+        "Programmer of the Year",
+        "Best in Capstone Project"
+      ]
+    }
+  ],
+  "certifications": []
+}

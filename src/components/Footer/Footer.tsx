@@ -1,9 +1,10 @@
+import type { PortfolioContent } from "../../content/model";
 import * as Styled from "./Footer.style";
 
-const Footer = () => {
+const Footer = ({ profile }: Pick<PortfolioContent, "profile">) => {
   return (
     <Styled.Footer role="contentinfo">
-      <Styled.FooterText>Bryan Kian Sarmen — Software Engineer</Styled.FooterText>
+      <Styled.FooterText>{profile.name} — {profile.headline}</Styled.FooterText>
       <Styled.FooterCopy>© {new Date().getFullYear()} — Designed & built</Styled.FooterCopy>
     </Styled.Footer>
   );
