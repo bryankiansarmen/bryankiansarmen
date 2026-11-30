@@ -133,3 +133,10 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+/* Keep pre-rendered content readable when entrance motion is unavailable. */
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  [data-entrance] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

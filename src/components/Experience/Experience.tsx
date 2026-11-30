@@ -8,7 +8,7 @@ const Experience = ({ experiences, education, certifications }: PortfolioContent
     <GlobalStyled.Section id="experience" aria-labelledby="experience-heading" style={{ borderTop: '1px solid rgba(59, 145, 245, 0.12)' }}>
       <GlobalStyled.Container>
         <Styled.HeaderBlock
-          initial={false}
+          initial={{ opacity: 0, y: 20 }} data-entrance=""
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -22,7 +22,7 @@ const Experience = ({ experiences, education, certifications }: PortfolioContent
             <Styled.TimelineItem
               key={index}
               data-index={String(index + 1).padStart(2, '0')}
-              initial={false}
+              initial={{ opacity: 0, y: 30 }} data-entrance=""
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}

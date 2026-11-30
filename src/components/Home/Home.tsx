@@ -31,27 +31,27 @@ const Home = ({ profile }: Pick<PortfolioContent, "profile">) => {
       <Styled.HeroInner>
         <Styled.HeroContent
           variants={containerVariants}
-          initial={false}
+          initial="hidden" data-entrance=""
           animate="visible"
         >
-          <Styled.HeroTag variants={itemVariants}>
+          <Styled.HeroTag variants={itemVariants} data-entrance="">
             Available for opportunities
           </Styled.HeroTag>
 
-          <Styled.HeroTitle id="hero-title" variants={itemVariants}>
+          <Styled.HeroTitle id="hero-title" variants={itemVariants} data-entrance="">
             {profile.name.split(" ").map((part, index) => <span key={index} style={{ display: "block" }}>{part}{index === 1 && <em className="accent">.</em>}</span>)}
           </Styled.HeroTitle>
 
-          <Styled.HeroRole variants={itemVariants}>
+          <Styled.HeroRole variants={itemVariants} data-entrance="">
             <span className="label">role_</span>
             <span>Software Engineer · Java &amp; Spring Boot</span>
             <Styled.CursorBlink />
           </Styled.HeroRole>
 
-          <Styled.HeroDescription variants={itemVariants}>{profile.intro}</Styled.HeroDescription>
-          <ul>{profile.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+          <Styled.HeroDescription variants={itemVariants} data-entrance="">{profile.intro}</Styled.HeroDescription>
+          <Styled.HeroHighlights>{profile.highlights.map(item => <li key={item}>{item}</li>)}</Styled.HeroHighlights>
 
-          <Styled.ActionGroup variants={itemVariants}>
+          <Styled.ActionGroup variants={itemVariants} data-entrance="">
             {profile.resumeUrl && <GlobalStyled.Button as="a" href="/resume.pdf" download>Download résumé</GlobalStyled.Button>}
             <GlobalStyled.Button as="a" href="#project">View selected work</GlobalStyled.Button>
             <GlobalStyled.Button as="a" href="#contact" style={{ textDecoration: 'none' }} aria-label="Get in touch with me">
@@ -61,7 +61,7 @@ const Home = ({ profile }: Pick<PortfolioContent, "profile">) => {
         </Styled.HeroContent>
 
         <Styled.HeroVisual
-          initial={false}
+          initial={{ opacity: 0, x: 30 }} data-entrance=""
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
