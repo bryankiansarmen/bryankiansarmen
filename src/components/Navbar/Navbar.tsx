@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import * as Styled from "./Navbar.style";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { AnimatePresence, Variants } from "framer-motion";
@@ -34,21 +34,30 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0 }
 };
 
-const getInitialTheme = (): "light" | "dark" => {
-  if (typeof document === "undefined") return "dark";
-  const saved = localStorage.getItem("bk-theme");
-  if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-};
 
-const Navbar = () => {
+import type { PortfolioContent } from "../../content/model";
+
+const Navbar = ({ profile }: Pick<PortfolioContent, "profile">) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
+  const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("bk-theme", theme);
-  }, [theme]);
+    const initial = document.documentElement.dataset.theme;
+    if (initial === "light" || initial === "dark") setTheme(initial);
+  }, []);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onEscape);
+    document.querySelector<HTMLElement>("#mobile-menu a")?.focus();
+    return () => document.removeEventListener("keydown", onEscape);
+  }, [isOpen]);
 
   // Prevent scrolling when mobile menu is open
   useEffect(() => {
@@ -64,13 +73,18 @@ const Navbar = () => {
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    setTheme(next);
+    try { localStorage.setItem("bk-theme", next); } catch { /* Theme remains active for this visit. */ }
+  };
   const otherTheme = theme === "dark" ? "light" : "dark";
 
   return (
     <Styled.FixedNav>
       <Styled.Nav aria-label="Main Navigation">
-        <Styled.NavBrand href="#home" aria-label="Bryan Kian Sarmen - Home">
+        <Styled.NavBrand href="#home" aria-label={profile.name + " - Home"}>
           <span>BK</span><span className="dot">.</span>
         </Styled.NavBrand>
 
@@ -97,6 +111,7 @@ const Navbar = () => {
 
         {/* Mobile Hamburger Button */}
         <Styled.MobileMenuButton
+          ref={menuButton}
           onClick={toggleMenu}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"

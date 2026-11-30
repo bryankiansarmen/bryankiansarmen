@@ -4,7 +4,9 @@ import * as Styled from "./Contact.style";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail } from "lucide-react";
 
-const Contact = () => {
+import type { PortfolioContent } from "../../content/model";
+
+const Contact = ({ profile }: Pick<PortfolioContent, "profile">) => {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -50,7 +52,7 @@ const Contact = () => {
     <GlobalStyled.Section id="contact" aria-labelledby="contact-heading" style={{ paddingBottom: '140px' }}>
       <GlobalStyled.Container>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -66,7 +68,7 @@ const Contact = () => {
           <Styled.FormWrapper
             onSubmit={handleSubmit}
             as={motion.form}
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -137,7 +139,7 @@ const Contact = () => {
 
           <Styled.ContactInfo
             as={motion.div}
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -146,8 +148,8 @@ const Contact = () => {
             <Styled.ContactItem>
               <div>
                 <Styled.ContactItemLabel>Email</Styled.ContactItemLabel>
-                <Styled.ContactItemValue as="a" href="mailto:sarmenbryankian@gmail.com">
-                  sarmenbryankian@gmail.com
+                <Styled.ContactItemValue as="a" href={"mailto:" + profile.email}>
+                  {profile.email}
                 </Styled.ContactItemValue>
               </div>
             </Styled.ContactItem>
@@ -155,8 +157,8 @@ const Contact = () => {
             <Styled.ContactItem>
               <div>
                 <Styled.ContactItemLabel>Phone</Styled.ContactItemLabel>
-                <Styled.ContactItemValue as="a" href="tel:+639940249061">
-                  +63 994 024 9061
+                <Styled.ContactItemValue as="a" href={"tel:" + profile.phone.replace(/[^+\d]/g, "")}>
+                  {profile.phone}
                 </Styled.ContactItemValue>
               </div>
             </Styled.ContactItem>
@@ -164,20 +166,20 @@ const Contact = () => {
             <Styled.ContactItem>
               <div>
                 <Styled.ContactItemLabel>Location</Styled.ContactItemLabel>
-                <Styled.ContactItemValue>Angat, Bulacan, Philippines</Styled.ContactItemValue>
+                <Styled.ContactItemValue>{profile.location}</Styled.ContactItemValue>
               </div>
             </Styled.ContactItem>
 
             <div>
               <Styled.ContactItemLabel style={{ marginBottom: '0.8rem' }}>Find me online</Styled.ContactItemLabel>
               <Styled.SocialRow>
-                <Styled.SocialLink href="https://github.com/bryankiansarmen" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+                <Styled.SocialLink href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
                   <Github size={18} />
                 </Styled.SocialLink>
-                <Styled.SocialLink href="https://www.linkedin.com/in/bryankiansarmen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <Styled.SocialLink href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
                   <Linkedin size={18} />
                 </Styled.SocialLink>
-                <Styled.SocialLink href="mailto:sarmenbryankian@gmail.com" aria-label="Email Me">
+                <Styled.SocialLink href={"mailto:" + profile.email} aria-label="Email Me">
                   <Mail size={18} />
                 </Styled.SocialLink>
               </Styled.SocialRow>

@@ -1,10 +1,10 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App.tsx";
-import "./index.css";
+import { hydrateRoot } from "react-dom/client";
+import App from "./App";
+import type { PortfolioContent } from "./content/model";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const root = document.getElementById("root");
+const data = document.getElementById("portfolio-content")?.textContent;
+if (root && data) {
+  const content: PortfolioContent = JSON.parse(data);
+  hydrateRoot(root, <App {...content} />);
+}

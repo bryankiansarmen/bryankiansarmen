@@ -3,7 +3,9 @@ import * as Styled from "./Home.style";
 import * as GlobalStyled from "../../global.style";
 import { Mail } from "lucide-react";
 
-const Home = () => {
+import type { PortfolioContent } from "../../content/model";
+
+const Home = ({ profile }: Pick<PortfolioContent, "profile">) => {
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -29,7 +31,7 @@ const Home = () => {
       <Styled.HeroInner>
         <Styled.HeroContent
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
         >
           <Styled.HeroTag variants={itemVariants}>
@@ -37,7 +39,7 @@ const Home = () => {
           </Styled.HeroTag>
 
           <Styled.HeroTitle id="hero-title" variants={itemVariants}>
-            Bryan<br />Kian<em className="accent">.</em><br />Sarmen
+            {profile.name.split(" ").map((part, index) => <span key={index} style={{ display: "block" }}>{part}{index === 1 && <em className="accent">.</em>}</span>)}
           </Styled.HeroTitle>
 
           <Styled.HeroRole variants={itemVariants}>
@@ -46,13 +48,12 @@ const Home = () => {
             <Styled.CursorBlink />
           </Styled.HeroRole>
 
-          <Styled.HeroDescription variants={itemVariants}>
-            I build and operate Java and Spring Boot microservices for an academic publishing
-            platform. I focus on REST APIs, service integrations, and production reliability,
-            and build full-stack projects in TypeScript and Python.
-          </Styled.HeroDescription>
+          <Styled.HeroDescription variants={itemVariants}>{profile.intro}</Styled.HeroDescription>
+          <ul>{profile.highlights.map(item => <li key={item}>{item}</li>)}</ul>
 
           <Styled.ActionGroup variants={itemVariants}>
+            {profile.resumeUrl && <GlobalStyled.Button as="a" href="/resume.pdf" download>Download résumé</GlobalStyled.Button>}
+            <GlobalStyled.Button as="a" href="#project">View selected work</GlobalStyled.Button>
             <GlobalStyled.Button as="a" href="#contact" style={{ textDecoration: 'none' }} aria-label="Get in touch with me">
               <Mail size={16} style={{ marginRight: "8px" }} aria-hidden="true" /> Get in Touch
             </GlobalStyled.Button>
@@ -60,7 +61,7 @@ const Home = () => {
         </Styled.HeroContent>
 
         <Styled.HeroVisual
-          initial={{ opacity: 0, x: 30 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
@@ -75,17 +76,17 @@ const Home = () => {
             </Styled.CodeHeader>
             <Styled.CodeBody>
               <Styled.CodeLine><Styled.Ln>1</Styled.Ln><Styled.Punct>{'{'}</Styled.Punct></Styled.CodeLine>
-              <Styled.CodeLine><Styled.Ln>2</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>"spec"</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>"bryan-kian-sarmen"</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
+              <Styled.CodeLine><Styled.Ln>2</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>"spec"</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>{JSON.stringify(profile.name)}</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>3</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>"role"</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>"Software Engineer"</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>4</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>"stack"</Styled.Fn><Styled.Punct>: [</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>5</Styled.Ln>&nbsp;&nbsp;&nbsp;&nbsp;<Styled.Str>"Java"</Styled.Str><Styled.Punct>,</Styled.Punct> <Styled.Str>"Spring Boot"</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>6</Styled.Ln>&nbsp;&nbsp;&nbsp;&nbsp;<Styled.Str>"TypeScript"</Styled.Str><Styled.Punct>,</Styled.Punct> <Styled.Str>"React"</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>7</Styled.Ln>&nbsp;&nbsp;&nbsp;&nbsp;<Styled.Str>"Node.js"</Styled.Str><Styled.Punct>,</Styled.Punct> <Styled.Str>"AWS (EKS)"</Styled.Str></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>8</Styled.Ln>&nbsp;&nbsp;<Styled.Punct>],</Styled.Punct></Styled.CodeLine>
-              <Styled.CodeLine><Styled.Ln>9</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>"experience"</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>"3+ years"</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
+              <Styled.CodeLine><Styled.Ln>9</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>"experience"</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>{JSON.stringify(profile.experience)}</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>10</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>openToWork</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Val>true</Styled.Val><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>11</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>remote</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Val>true</Styled.Val><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
-              <Styled.CodeLine><Styled.Ln>12</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>base</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>"Bulacan, PH"</Styled.Str></Styled.CodeLine>
+              <Styled.CodeLine><Styled.Ln>12</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>base</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>{JSON.stringify(profile.location)}</Styled.Str></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>13</Styled.Ln><Styled.Punct>{'}'};</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>14</Styled.Ln></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>15</Styled.Ln><Styled.Cm>// ready to ship great things</Styled.Cm></Styled.CodeLine>

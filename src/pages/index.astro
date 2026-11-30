@@ -1,0 +1,52 @@
+---
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { ServerStyleSheet } from "styled-components";
+import App from "../App";
+import { getPortfolio } from "../content/load";
+import "../index.css";
+import "../App.css";
+
+const content = await getPortfolio();
+const sheet = new ServerStyleSheet();
+let html: string;
+let styles: string;
+try {
+  html = renderToString(sheet.collectStyles(createElement(App, content)));
+  styles = sheet.getStyleTags();
+} finally {
+  sheet.seal();
+}
+const data = JSON.stringify(content).replace(/</g, "\\u003c");
+const { profile } = content;
+const preview = process.env.VERCEL_ENV === "preview";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{profile.seoTitle}</title>
+  <meta name="description" content={profile.seoDescription} />
+  <link rel="canonical" href={Astro.site} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={Astro.site} />
+  <meta property="og:title" content={profile.seoTitle} />
+  <meta property="og:description" content={profile.seoDescription} />
+  {preview && <meta name="robots" content="noindex" />}
+  <link rel="icon" href="/portfolio.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" />
+  <Fragment set:html={styles} />
+  <script is:inline>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("bk-theme")
+        ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {}
+  </script>
+</head>
+<body>
+  <div id="root" set:html={html} />
+  <script is:inline id="portfolio-content" type="application/json" set:html={data}></script>
+  <script>import "../main";</script>
+</body>
+</html>

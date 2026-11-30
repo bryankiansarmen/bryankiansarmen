@@ -1,0 +1,52 @@
+---
+import { getPortfolio } from "../../content/load";
+import "../../index.css";
+
+export async function getStaticPaths() {
+  const { profile, projects } = await getPortfolio();
+  return projects.filter(project => project.caseStudy?.length).map(project => ({
+    params: { slug: project.slug }, props: { project, name: profile.name },
+  }));
+}
+
+const { project, name } = Astro.props;
+const title = project.title + " case study | " + name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={project.description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={project.description} />
+  {process.env.VERCEL_ENV === "preview" && <meta name="robots" content="noindex" />}
+  <link rel="icon" href="/portfolio.svg" />
+  <script is:inline>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("bk-theme")
+        ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {}
+  </script>
+</head>
+<body>
+  <main>
+    <a href="/#project">Back to projects</a>
+    <h1>{project.title}</h1>
+    <p>{project.description}</p>
+    {project.caseStudy?.map(section => <section><h2>{section.heading}</h2><p>{section.text}</p></section>)}
+    <ul>{project.repositories.map(link => <li><a href={link.href}>{link.label}</a></li>)}<li><a href={project.demoLink}>Live demo</a></li></ul>
+  </main>
+</body>
+</html>
+<style>
+  main { max-width: 48rem; margin: 0 auto; padding: 4rem 1.5rem; line-height: 1.7; }
+  h1 { font-size: clamp(2rem, 7vw, 4rem); margin: 1rem 0; }
+  section { margin-block: 2rem; border-top: 1px solid var(--hairline); padding-top: 1rem; }
+  a { text-decoration: underline; }
+</style>

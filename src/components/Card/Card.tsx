@@ -1,9 +1,10 @@
 import React from "react";
 import * as Styled from "./Card.style";
-import { ExternalLink, Github } from "lucide-react";
 
 interface CardProps {
   title: string;
+  slug: string;
+  caseStudy?: { heading: string; text: string }[];
   description: string;
   implementation: string;
   techStack: string[];
@@ -13,6 +14,8 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = React.memo(({
   title,
+  slug,
+  caseStudy,
   description,
   implementation,
   techStack,
@@ -21,7 +24,7 @@ const Card: React.FC<CardProps> = React.memo(({
 }) => {
   return (
     <Styled.CardContainer
-      initial={{ opacity: 0, y: 30 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] as const }}
@@ -33,18 +36,19 @@ const Card: React.FC<CardProps> = React.memo(({
           <Styled.CardLinks>
             {repositories.map(({ label, href }) => (
               <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} ${label} on GitHub`} title={label}>
-                <Github size={20} aria-hidden="true" />
+                {label}
               </a>
             ))}
             {demoLink && (
               <a href={demoLink} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} live demo`}>
-                <ExternalLink size={20} aria-hidden="true" />
+                Live demo
               </a>
             )}
           </Styled.CardLinks>
         </Styled.CardHeader>
 
         <Styled.CardBody>
+          {Boolean(caseStudy?.length) && <a href={"/projects/" + slug + "/"}>Read case study</a>}
           <Styled.DataBlock>{description}</Styled.DataBlock>
           <Styled.DataBlock className="highlight">
             <strong>Implementation</strong> {implementation}
