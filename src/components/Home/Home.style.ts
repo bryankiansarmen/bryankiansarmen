@@ -117,7 +117,17 @@ export const HeroDescription = styled(motion.p)`
   color: var(--ink-2);
   line-height: 1.8;
   max-width: 480px;
-  margin-bottom: 2.5rem;
+
+`;
+
+export const HeroHighlights = styled.ul`
+  display: grid;
+  gap: 0.4rem;
+  max-width: 480px;
+  margin: 1rem 0 2rem;
+  padding-inline-start: 1.25rem;
+  color: var(--ink-2);
+  line-height: 1.6;
 `;
 
 export const ActionGroup = styled(motion.div)`

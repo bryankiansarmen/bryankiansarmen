@@ -49,7 +49,7 @@ const Home = ({ profile }: Pick<PortfolioContent, "profile">) => {
           </Styled.HeroRole>
 
           <Styled.HeroDescription variants={itemVariants} data-entrance="">{profile.intro}</Styled.HeroDescription>
-          <ul>{profile.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+          <Styled.HeroHighlights>{profile.highlights.map(item => <li key={item}>{item}</li>)}</Styled.HeroHighlights>
 
           <Styled.ActionGroup variants={itemVariants} data-entrance="">
             {profile.resumeUrl && <GlobalStyled.Button as="a" href="/resume.pdf" download>Download résumé</GlobalStyled.Button>}
