@@ -25,5 +25,6 @@ dist-ssr
 
 .env
 .astro/
+.vercel/
 playwright-report/
 test-results/
