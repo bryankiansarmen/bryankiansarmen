@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("exposes career content and case studies without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/");
-  await expect(page.locator("#hero-title")).toBeVisible();
+  await expect(page.locator("#hero-title")).toHaveCSS("opacity", "1");
   await expect(page.getByText("Digital Services Cambridge Limited (ROHQ)", { exact: false })).toBeVisible();
   await expect(page.locator("#project article")).toHaveCount(4);
   await expect(page.getByRole("link", { name: "Download résumé" })).toHaveCount(0);
@@ -50,4 +50,16 @@ test("contact form reports mocked delivery and errors", async ({ page }) => {
   success = true;
   await page.getByRole("button", { name: /Send message/ }).click();
   await expect(page.getByText("Message sent successfully!", { exact: false }).last()).toBeVisible();
+});
+
+test("restores scroll entrances and respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const card = page.locator("#project article").first();
+  await expect(card).toHaveCSS("opacity", "0");
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveCSS("opacity", "1");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(card).toHaveCSS("opacity", "1");
 });

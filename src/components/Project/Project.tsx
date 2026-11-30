@@ -9,7 +9,7 @@ const Project = ({ projects }: Pick<PortfolioContent, "projects">) => {
     <GlobalStyled.Section id="project" aria-labelledby="project-heading">
       <GlobalStyled.Container>
         <motion.div
-          initial={false}
+          initial={{ opacity: 0, y: 20 }} data-entrance=""
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}

@@ -2,6 +2,7 @@ import { styled, keyframes } from "styled-components";
 import { motion } from "framer-motion";
 
 export const HeroSection = styled.section`
+  overflow-x: clip;
   min-height: 100vh;
   display: flex;
   align-items: center;

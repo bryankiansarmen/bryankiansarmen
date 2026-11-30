@@ -52,7 +52,7 @@ const Contact = ({ profile }: Pick<PortfolioContent, "profile">) => {
     <GlobalStyled.Section id="contact" aria-labelledby="contact-heading" style={{ paddingBottom: '140px' }}>
       <GlobalStyled.Container>
         <motion.div
-          initial={false}
+          initial={{ opacity: 0, y: 20 }} data-entrance=""
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -68,7 +68,7 @@ const Contact = ({ profile }: Pick<PortfolioContent, "profile">) => {
           <Styled.FormWrapper
             onSubmit={handleSubmit}
             as={motion.form}
-            initial={false}
+            initial={{ opacity: 0, y: 30 }} data-entrance=""
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -139,7 +139,7 @@ const Contact = ({ profile }: Pick<PortfolioContent, "profile">) => {
 
           <Styled.ContactInfo
             as={motion.div}
-            initial={false}
+            initial={{ opacity: 0, y: 30 }} data-entrance=""
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}

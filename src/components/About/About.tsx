@@ -109,10 +109,10 @@ const About = ({ profile, skills }: Pick<PortfolioContent, "profile" | "skills">
   return (
     <GlobalStyled.Section id="about" aria-labelledby="about-heading">
       <GlobalStyled.Container>
-        <Styled.AboutLayout as={motion.div} variants={containerVariants} initial={false} whileInView="visible" viewport={{ once: true, margin: "-100px" }}>
+        <Styled.AboutLayout as={motion.div} variants={containerVariants} initial="hidden" data-entrance="" whileInView="visible" viewport={{ once: true, margin: "-100px" }}>
 
           {/* Left: Photo placeholder */}
-          <Styled.ImageWrap as={motion.div} variants={itemVariants}>
+          <Styled.ImageWrap as={motion.div} variants={itemVariants} data-entrance="">
             <Styled.PhotoPlaceholder>
               <Styled.PhotoImg src={bkPhoto} loading="lazy" alt={profile.name} />
               <Styled.PhotoCorner />
@@ -121,7 +121,7 @@ const About = ({ profile, skills }: Pick<PortfolioContent, "profile" | "skills">
           </Styled.ImageWrap>
 
           {/* Right: About text */}
-          <motion.div variants={itemVariants}>
+          <motion.div variants={itemVariants} data-entrance="">
             <GlobalStyled.SectionLabel>About me <span className="ref">01</span></GlobalStyled.SectionLabel>
             <GlobalStyled.SectionHeader id="about-heading">
               Backend engineering for production systems.
@@ -134,7 +134,7 @@ const About = ({ profile, skills }: Pick<PortfolioContent, "profile" | "skills">
 
         {/* Skills Categories Section */}
         <Styled.SkillsSection>
-          <motion.div variants={itemVariants} initial={false} whileInView="visible" viewport={{ once: true }}>
+          <motion.div variants={itemVariants} initial="hidden" data-entrance="" whileInView="visible" viewport={{ once: true }}>
             <GlobalStyled.SectionLabel>Tech stack <span className="ref">02</span></GlobalStyled.SectionLabel>
             <GlobalStyled.SectionHeader>Tools I work with.</GlobalStyled.SectionHeader>
           </motion.div>
@@ -143,7 +143,7 @@ const About = ({ profile, skills }: Pick<PortfolioContent, "profile" | "skills">
             {skills.map((category, i) => (
               <Styled.SkillCategoryCard
                 key={category.name}
-                initial={false}
+                initial={{ opacity: 0, y: 20 }} data-entrance=""
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
