@@ -21,3 +21,13 @@ test("rejects duplicate routes, unsafe links and incomplete records", () => {
   delete incomplete.profile.seoTitle;
   assert.throws(() => validatePortfolio(incomplete), /seoTitle/);
 });
+
+test("accepts removed highlights and rejects invalid items", () => {
+  const content = structuredClone(fixture);
+  for (const highlights of [undefined, null, []]) {
+    content.profile.highlights = highlights;
+    assert.deepEqual(validatePortfolio(content).profile.highlights, []);
+  }
+  content.profile.highlights = [123];
+  assert.throws(() => validatePortfolio(content), /profile.highlights/);
+});

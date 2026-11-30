@@ -124,13 +124,14 @@ export const HeroHighlights = styled.ul`
   display: grid;
   gap: 0.4rem;
   max-width: 480px;
-  margin: 1rem 0 2rem;
+  margin: 1rem 0 0;
   padding-inline-start: 1.25rem;
   color: var(--ink-2);
   line-height: 1.6;
 `;
 
 export const ActionGroup = styled(motion.div)`
+  margin-top: 2rem;
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
