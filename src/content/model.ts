@@ -12,6 +12,7 @@ export type PortfolioContent = Omit<typeof fixture, "profile" | "projects" | "ce
 
 export function validatePortfolio(value: unknown): PortfolioContent {
   function check(sample: unknown, actual: unknown, path: string): void {
+    if (path === "portfolio.profile.highlights" && actual == null) return;
     if (Array.isArray(sample) && Array.isArray(actual)) {
       if (sample.length) actual.forEach((entry, index) => check(sample[0], entry, path + "." + index));
       return;
@@ -37,7 +38,7 @@ export function validatePortfolio(value: unknown): PortfolioContent {
     https(profile.resumeUrl);
     if (new URL(profile.resumeUrl).hostname !== "cdn.sanity.io") throw new Error("Resume must be a Sanity asset");
   }
-  if (!profile.highlights.length || !content.experiences.length || !content.projects.length) throw new Error("Missing published highlights, experience or projects");
+  if (!content.experiences.length || !content.projects.length) throw new Error("Missing published experience or projects");
   const slugs = new Set<string>();
   for (const project of content.projects) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) || slugs.has(project.slug)) throw new Error("Invalid or duplicate project slug: " + project.slug);
@@ -50,5 +51,5 @@ export function validatePortfolio(value: unknown): PortfolioContent {
     check({ title: "", issuer: "" }, entry, "certification");
     if (entry.url) https(entry.url);
   }
-  return content;
+  return { ...content, profile: { ...profile, highlights: profile.highlights ?? [] } };
 }
