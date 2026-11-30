@@ -36,7 +36,7 @@ const skillCategories = [
     name: "Frontend",
     skills: [
       { icon: <SiReact />, name: "React" },
-      { icon: <SiNextdotjs />, name: "Next.js" },
+      { icon: <SiNextdotjs />, name: "Next.js App Router" },
       { icon: <SiReactrouter />, name: "React Router" },
       { icon: <SiVite />, name: "Vite" },
       { icon: <SiTailwindcss />, name: "Tailwind CSS" },
@@ -51,25 +51,39 @@ const skillCategories = [
       { icon: <SiMongodb />, name: "MongoDB" },
       { icon: <SiRedis />, name: "Redis" },
       { icon: <DatabaseZap />, name: "Valkey" },
-      { icon: <SiMicrosoftsqlserver />, name: "MSSQL" },
+      { icon: <SiMicrosoftsqlserver />, name: "Microsoft SQL Server" },
       { icon: <SiElasticsearch />, name: "Elasticsearch" },
       { icon: <SiSupabase />, name: "Supabase" },
       { icon: <Plug />, name: "JDBC" },
+      { icon: <Plug />, name: "HikariCP" },
       { icon: <SiAmazonaws />, name: "AWS (EKS)" },
       { icon: <SiKubernetes />, name: "Kubernetes" },
+      { icon: <SiKubernetes />, name: "Helm" },
+      { icon: <Cloud />, name: "AWS CloudFormation" },
       { icon: <SiDocker />, name: "Docker" },
       { icon: <SiVercel />, name: "Vercel" },
       { icon: <SiRender />, name: "Render" },
     ]
   },
   {
+    name: "Data Engineering",
+    skills: [
+      { icon: <Workflow />, name: "ETL pipelines" },
+      { icon: <FaDatabase />, name: "Data modeling" },
+      { icon: <Shuffle />, name: "Data standardization" },
+      { icon: <FlaskConical />, name: "Data validation" },
+      { icon: <FlaskConical />, name: "Data quality" },
+    ]
+  },
+  {
     name: "Security & DevOps",
     skills: [
-      { icon: <SiKeycloak />, name: "Keycloak" },
+      { icon: <SiKeycloak />, name: "Keycloak SPIs" },
       { icon: <SiOpenid />, name: "OAuth / OIDC" },
       { icon: <SiDependabot />, name: "Dependabot" },
       { icon: <SiGitlab />, name: "GitLab CI/CD" },
       { icon: <SiGithubactions />, name: "GitHub Actions" },
+      { icon: <Cloud />, name: "GitHub Pages" },
       { icon: <SiJenkins />, name: "Jenkins" },
       { icon: <SiApachemaven />, name: "Maven" },
       { icon: <SiGradle />, name: "Gradle" },
@@ -96,13 +110,14 @@ const skillCategories = [
     skills: [
       { icon: <Brain />, name: "RAG" },
       { icon: <Search />, name: "Hybrid search" },
-      { icon: <Merge />, name: "RRF" },
+      { icon: <Merge />, name: "Reciprocal Rank Fusion" },
       { icon: <Cloud />, name: "Chroma Cloud" },
       { icon: <Sparkles />, name: "OpenRouter" },
       { icon: <SiGit />, name: "Git" },
       { icon: <SiJira />, name: "Jira" },
       { icon: <SiConfluence />, name: "Confluence" },
       { icon: <SiAnthropic />, name: "Claude Code" },
+      { icon: <Sparkles />, name: "Codex" },
       { icon: <SiGithubcopilot />, name: "GitHub Copilot" },
       { icon: <RefreshCw />, name: "Agile" },
       { icon: <Users />, name: "Scrum" },
@@ -147,32 +162,28 @@ const About = () => {
           <motion.div variants={itemVariants}>
             <GlobalStyled.SectionLabel>About me <span className="ref">01</span></GlobalStyled.SectionLabel>
             <GlobalStyled.SectionHeader id="about-heading">
-              Building web experiences with precision.
+              Backend engineering for production systems.
             </GlobalStyled.SectionHeader>
 
             <Styled.AboutText>
-              I'm a <strong>Software Engineer</strong> with 4+ years of experience building
-              Java/Spring Boot microservices and full-stack TypeScript applications. My work
-              centers on REST API design, AWS (EKS) infrastructure, Keycloak identity, CI/CD
-              automation, and production reliability, with hands-on delivery of secure
-              multi-tenant systems using Postgres RLS, Stripe webhooks, real-time sync, and
-              RAG pipelines.
+              I’m a <strong>Software Engineer</strong> with 3+ years of experience. My work on
+              Cambridge Core spans Java and Spring Boot APIs, Apache Camel integrations,
+              custom Keycloak identity flows, and AWS EKS migrations with Helm and GitLab CI/CD.
             </Styled.AboutText>
 
             <Styled.AboutText>
-              When I'm not shipping features, I'm exploring AI-assisted developer tools,
-              refining UI patterns, or building retrieval-augmented applications and
-              forecasting tools.
+              My TypeScript and Python projects cover real-time collaboration, database access
+              controls, payment webhooks, cash-flow forecasting, and document-grounded search.
             </Styled.AboutText>
 
             <Styled.StatsRow>
               <Styled.StatCard data-index="01">
-                <Styled.StatNumber>4+</Styled.StatNumber>
+                <Styled.StatNumber>3+</Styled.StatNumber>
                 <Styled.StatLabel>Years exp.</Styled.StatLabel>
               </Styled.StatCard>
               <Styled.StatCard data-index="02">
-                <Styled.StatNumber>50+</Styled.StatNumber>
-                <Styled.StatLabel>Technologies</Styled.StatLabel>
+                <Styled.StatNumber>10</Styled.StatNumber>
+                <Styled.StatLabel>Services moved to EKS</Styled.StatLabel>
               </Styled.StatCard>
               <Styled.StatCard data-index="03">
                 <Styled.StatNumber>3</Styled.StatNumber>
@@ -206,7 +217,7 @@ const About = () => {
                 <Styled.SkillTagList>
                   {category.skills.map(skill => (
                     <Styled.SkillTag key={skill.name}>
-                      {skill.icon}
+                      <span aria-hidden="true" style={{ display: "inline-flex" }}>{skill.icon}</span>
                       <span>{skill.name}</span>
                     </Styled.SkillTag>
                   ))}

@@ -58,7 +58,7 @@ const Contact = () => {
           <GlobalStyled.SectionLabel>Get in touch <span className="ref">05</span></GlobalStyled.SectionLabel>
           <GlobalStyled.SectionHeader id="contact-heading">Let's work together.</GlobalStyled.SectionHeader>
           <GlobalStyled.SectionDesc>
-            I'm open to backend and full-stack roles, freelance projects, and interesting collaborations. Drop me a line.
+            Get in touch about Java and Spring Boot backend roles, full-stack opportunities, or collaborations.
           </GlobalStyled.SectionDesc>
         </motion.div>
 
@@ -130,7 +130,7 @@ const Contact = () => {
 
             {status === "error" && (
               <Styled.StatusMessage $variant="error" aria-hidden="true">
-                Something went wrong. Please check your API key or try again.
+                The message could not be sent. Try again or contact me directly by email.
               </Styled.StatusMessage>
             )}
           </Styled.FormWrapper>
@@ -165,13 +165,6 @@ const Contact = () => {
               <div>
                 <Styled.ContactItemLabel>Location</Styled.ContactItemLabel>
                 <Styled.ContactItemValue>Angat, Bulacan, Philippines</Styled.ContactItemValue>
-              </div>
-            </Styled.ContactItem>
-
-            <Styled.ContactItem>
-              <div>
-                <Styled.ContactItemLabel>Response time</Styled.ContactItemLabel>
-                <Styled.ContactItemValue>Usually within 24 hours</Styled.ContactItemValue>
               </div>
             </Styled.ContactItem>
 

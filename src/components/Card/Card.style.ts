@@ -36,6 +36,8 @@ export const CardHeader = styled.header`
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--hairline);
@@ -52,9 +54,11 @@ export const CardTitle = styled.h3`
 
 export const CardLinks = styled.div`
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
 
   a {
+    min-width: 32px;
+    min-height: 32px;
     color: var(--ink-3);
     transition: color 0.2s ease;
     display: flex;

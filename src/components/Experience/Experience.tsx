@@ -7,16 +7,15 @@ const experiences = [
     company: "Digital Services Cambridge Limited (ROHQ)",
     location: "Makati, Metro Manila",
     date: "Jan 2025 – Present",
-    technologies: ["Java", "Spring Boot", "Apache Camel", "JavaScript", "Node.js", "Python", "TypeScript", "AWS (EKS)", "MongoDB", "MySQL", "Redis", "Valkey", "Elasticsearch", "Kubernetes", "Docker", "Keycloak", "Dependabot", "Jenkins", "Git", "GitLab CI/CD", "Maven", "GitHub Copilot", "Claude Code", "Playwright"],
+    technologies: ["Java", "Spring Boot", "Apache Camel", "Maven", "Node.js", "Python", "MySQL", "MongoDB", "Elasticsearch", "Redis", "Valkey", "Keycloak", "AWS", "Kubernetes", "Helm", "Docker", "CloudFormation", "GitLab CI/CD"],
     achievements: [
-      "Design and maintain REST APIs and Apache Camel integration routes across Java/Spring Boot microservices.",
-      "Migrated containerized services to Amazon EKS and implemented autoscaling, improving scalability, reliability, and operational efficiency.",
-      "Implemented institution resolution in the Keycloak post-login flow and developed custom Service Provider Interfaces (SPIs) for identity authentication endpoints, unifying access-token claims across authentication contexts.",
-      "Migrated caching infrastructure to Valkey, preserving performance and scalability while improving compatibility.",
-      "Optimized Elasticsearch indexing and standardized product data fields and lookup mechanisms, improving search stability, data consistency, and maintainability.",
-      "Remediated Dependabot-identified vulnerabilities and modernized JDBC and AWS SDK dependencies, improving security, compatibility, and performance.",
-      "Design and maintain CI/CD pipelines and AWS infrastructure, and resolve production incidents using Grafana/Prometheus/Sentry.",
-      "Automate engineering and QA workflows with Python and Playwright, reducing manual effort across recurring tasks and regression testing."
+      "Design and maintain REST APIs and Apache Camel integration routes across Java and Spring Boot microservices.",
+      "Migrated 10 services to Amazon EKS with Helm and GitLab CI/CD. Upgraded the AWS SDK for Java across 8 services to support IAM Roles for Service Accounts.",
+      "Extended a Keycloak SPI to validate credentials and resolve a user’s institution by IP in one API call. Unified access-token claims for Cambridge Core and society logins.",
+      "Supported the Cambridge Core rebuild by extending the product schema, fixing ingestion into MongoDB, and backfilling and reindexing book metadata on chapter records.",
+      "Resolved checkout, shipping, and search incidents, including an Elasticsearch index at its 15,000-field limit. Built a scheduled S3 export that let Cloudflare rate-limit bot traffic while preserving access for authorized institutions.",
+      "Migrated 7 services from Redis to AWS Valkey, upgraded MySQL JDBC across 12 services and utilities, and resolved Dependabot alerts in 6 repositories with regression testing.",
+      "Worked with SRE to provision AWS infrastructure with CloudFormation, including S3, SQS, SNS, IAM, and Transfer Family."
     ]
   },
   {
@@ -24,13 +23,13 @@ const experiences = [
     company: "Marlow Navigation Philippines Inc.",
     location: "Malate, Metro Manila",
     date: "Apr 2023 – Jan 2025",
-    technologies: ["Kotlin", "Ktor", "C#", ".NET", "ASP.NET Core", "PostgreSQL", "MySQL", "Microsoft SQL Server", "Git", "Gradle"],
+    technologies: ["Java", "Spring Boot", "Kotlin", "Ktor", "C#", ".NET", "ASP.NET Core", "WinForms", "HikariCP", "PostgreSQL", "MySQL", "Microsoft SQL Server", "Git", "Gradle"],
     achievements: [
-      "Developed and maintained REST APIs using Kotlin (Ktor), C#, and ASP.NET Core.",
-      "Reduced backend latency by optimizing database interactions and implementing connection pooling.",
-      "Diagnosed and resolved out-of-memory failures caused by inefficient object allocation and garbage collection, reducing backend downtime.",
-      "Developed automation scripts to streamline entitlement assignment and reduce manual workload.",
-      "Contributed to Windows-based kiosk applications, improving UI functionality and stability."
+      "Built Java, Kotlin, and C# REST APIs for personnel records, meal bookings and entitlements, and dormitory management.",
+      "Extended a Windows Forms kiosk used by thousands of people with multi-floor support and faster RFID reads. Automated meal entitlement assignments through a scheduled, rules-based C# job.",
+      "Stopped recurring production crashes under load by refactoring object references so the garbage collector could reclaim memory.",
+      "Addressed database delays of 3–5 seconds or more with HikariCP connection pooling and PostgreSQL indexes, then extended pooling to other databases.",
+      "Led live walkthroughs of the fixes for a team of 10 and helped onboard a new teammate."
     ]
   },
   {
@@ -99,7 +98,7 @@ const Experience = () => {
           transition={{ duration: 0.5 }}
         >
           <h3>Bachelor of Science in Information Systems</h3>
-          <p>Immaculate Conception I-College of Arts and Technology &middot; Aug 2018 – Jun 2022</p>
+          <p>Immaculate Conception I-College of Arts and Technology &middot; Sta. Maria, Bulacan &middot; June 2022</p>
           <div className="honors">Programmer of the Year &middot; Best in Capstone Project</div>
         </Styled.EducationSection>
 

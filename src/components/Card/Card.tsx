@@ -4,21 +4,19 @@ import { ExternalLink, Github } from "lucide-react";
 
 interface CardProps {
   title: string;
-  problem: string;
-  role: string;
-  outcome: string;
+  description: string;
+  implementation: string;
   techStack: string[];
-  githubLink?: string;
+  repositories: { label: string; href: string }[];
   demoLink?: string;
 }
 
 const Card: React.FC<CardProps> = React.memo(({
   title,
-  problem,
-  role,
-  outcome,
+  description,
+  implementation,
   techStack,
-  githubLink,
+  repositories,
   demoLink
 }) => {
   return (
@@ -33,28 +31,23 @@ const Card: React.FC<CardProps> = React.memo(({
         <Styled.CardHeader>
           <Styled.CardTitle>{title}</Styled.CardTitle>
           <Styled.CardLinks>
-            {githubLink && (
-              <a href={githubLink} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} source on GitHub`}>
-                <Github size={20} />
+            {repositories.map(({ label, href }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} ${label} on GitHub`} title={label}>
+                <Github size={20} aria-hidden="true" />
               </a>
-            )}
+            ))}
             {demoLink && (
               <a href={demoLink} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} live demo`}>
-                <ExternalLink size={20} />
+                <ExternalLink size={20} aria-hidden="true" />
               </a>
             )}
           </Styled.CardLinks>
         </Styled.CardHeader>
 
         <Styled.CardBody>
-          <Styled.DataBlock>
-            <strong>Problem:</strong> {problem}
-          </Styled.DataBlock>
-          <Styled.DataBlock>
-            <strong>Role:</strong> {role}
-          </Styled.DataBlock>
+          <Styled.DataBlock>{description}</Styled.DataBlock>
           <Styled.DataBlock className="highlight">
-            <strong>Outcome:</strong> {outcome}
+            <strong>Implementation</strong> {implementation}
           </Styled.DataBlock>
         </Styled.CardBody>
 

@@ -4,21 +4,6 @@ import * as GlobalStyled from "../../global.style";
 import { Mail } from "lucide-react";
 
 const Home = () => {
-  const calculateExperience = () => {
-    const startYear = 2022; // Started in Aug 2022
-    const currentYear = new Date().getFullYear();
-    const currentMonth = new Date().getMonth();
-
-    let years = currentYear - startYear;
-    // If it's before August, reduce the year calculation by 1
-    if (currentMonth < 7) {
-      years -= 1;
-    }
-    return Math.max(0, years);
-  };
-
-  const experienceYears = calculateExperience();
-
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -57,16 +42,14 @@ const Home = () => {
 
           <Styled.HeroRole variants={itemVariants}>
             <span className="label">role_</span>
-            <span>Software Engineer</span>
+            <span>Software Engineer · Java &amp; Spring Boot</span>
             <Styled.CursorBlink />
           </Styled.HeroRole>
 
           <Styled.HeroDescription variants={itemVariants}>
-            I build Java/Spring Boot microservices and full-stack TypeScript applications,
-            with a focus on REST API design, AWS (EKS) infrastructure, Keycloak identity,
-            CI/CD automation, and production reliability. With {experienceYears}+ years
-            across enterprise and product teams, I ship secure multi-tenant systems backed
-            by Postgres RLS, Stripe webhooks, real-time sync, and RAG pipelines.
+            I build and operate Java and Spring Boot microservices for an academic publishing
+            platform. I focus on REST APIs, service integrations, and production reliability,
+            and build full-stack projects in TypeScript and Python.
           </Styled.HeroDescription>
 
           <Styled.ActionGroup variants={itemVariants}>
@@ -99,7 +82,7 @@ const Home = () => {
               <Styled.CodeLine><Styled.Ln>6</Styled.Ln>&nbsp;&nbsp;&nbsp;&nbsp;<Styled.Str>"TypeScript"</Styled.Str><Styled.Punct>,</Styled.Punct> <Styled.Str>"React"</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>7</Styled.Ln>&nbsp;&nbsp;&nbsp;&nbsp;<Styled.Str>"Node.js"</Styled.Str><Styled.Punct>,</Styled.Punct> <Styled.Str>"AWS (EKS)"</Styled.Str></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>8</Styled.Ln>&nbsp;&nbsp;<Styled.Punct>],</Styled.Punct></Styled.CodeLine>
-              <Styled.CodeLine><Styled.Ln>9</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>yearsXP</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Val>{experienceYears}</Styled.Val><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
+              <Styled.CodeLine><Styled.Ln>9</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>"experience"</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>"3+ years"</Styled.Str><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>10</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>openToWork</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Val>true</Styled.Val><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>11</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>remote</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Val>true</Styled.Val><Styled.Punct>,</Styled.Punct></Styled.CodeLine>
               <Styled.CodeLine><Styled.Ln>12</Styled.Ln>&nbsp;&nbsp;<Styled.Fn>base</Styled.Fn><Styled.Punct>:</Styled.Punct> <Styled.Str>"Bulacan, PH"</Styled.Str></Styled.CodeLine>
